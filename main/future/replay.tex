@@ -1,4 +1,47 @@
 \subsection{Replay Analyses}
 \label{sec:replay}
 
-TODO @FergusonAJ \citet{ferguson2023potentiating,ferguson2027identifying}
+% Feel free to tweak, cut, etc as you need!! I figured I'd give you more than what you need and allow you to cut it down to size. ~AJF
+
+% Set the stage -- why do we care about replays? They allow us a glimpse into the "why"
+While the stochastic nature of EC can help solve deceptive problems, it can also make the success of individual replicates depend on discrete ``lucky'' events.
+Identifying these events can help troubleshoot hard problems where most replicates fail.
+%However, due to domino or sleeper effects, important ``potentiating'' events may take place long before a successful solution arises.
+However, these important ``potentiating'' events may take place long before a successful solution arises, making it difficult to identify the potentiating events in a population's history. 
+
+Biologists conducting evolution experiments encounter a similar challenge in pinpointing the cause of surprising evolutionary outcomes. %, which is exacerbated by time, cost, and labor requirements limiting the number of possible replicates. 
+For instance, among 12 \textit{E. coli} populations maintained in the 38-year Long-Term Evolution Experiment (LTEE), just one has evolved to metabolize citrate (a secondary nutrient found in the growth medium) \citep{blountHistoricalContingencyEvolution2008}. 
+Genetic sequencing and knockout analyses can readily identify the final mutations conferring the trait \citep{quandtRecursiveGenomewideRecombination2014}. 
+However, these actualizing mutations can only function and be maintained under a compatible genetic background, and these analyses do not explain how that background came to be.
+
+% What are replays?
+To address this question, \citet{blountHistoricalContingencyEvolution2008} searched for prior ``potentiating'' genetic changes that increased the \textit{likelihood} that citrate metabolism would evolve, even if those changes did not directly confer the novel function.
+%Such ``potentiating'' mutations were identified using replay experiments, which seed new replicates with historical population samples to assess --- in this case --- the long-term probability of evolving citrate metabolism.
+Such ``potentiating'' mutations were identified using replay experiments, which seed new replicates with historical population samples to assess the long-term probability of evolving a focal trait, such as citrate metabolism in the LTEE.
+In subsequent wet-lab studies, replay experiments have been used to study the potentiation of parasitism, evolvability, mitochondrial mutations, and more \citep{gupta2022hostparasite, meyerRepeatabilityContingencyEvolution2012, dubieDissectingSequentialEvolution2024, woods2011secondorder, turnerReplayingEvolutionTest2015, jochumsenEvolutionAntimicrobialPeptide2016} (reviewed in \citep{blountContingencyDeterminismEvolution2018}). 
+Replay experiments have also proven useful in digital evolution experiments, measuring the potentiation of population extinction events \citep{yedidHistoricalContingentFactors2008}, associative learning, \citep{ferguson2023potentiating}, adaptive momentum \citep{fergusonPredictingUnpredictableUsing2024}, and repurposing of developmental processes \citep{rennerComputationalModelDevelopmental2024}.
+
+% Tie into EC
+% @MAM these two paragraphs are just garbage-word salad sketch/scaffold that needs a massage
+Surprisingly, given EC's emphasis on challenging but clearly-defined desired outcomes, replay experiments are rarely applied in EC.
+%Indeed, replay experiments could identify the potentiating events that helped rare successful replicates succeed, while also identifying ``de-potentiating'' events that doomed other replicates to failure, diversity collapse, or bloat \citep{ferguson2027identifying}. 
+Indeed, replay experiments have been used in genetic programming to identify the potentiating events driving the rare successful replicates in a program synthesis problem \citep{ferguson2027identifying}.
+Replay analyses could also identify ``de-potentiating'' events that doomed other replicates to failure, diversity collapse, or bloat. 
+After retrospectively identifying these events, EC practitioners can then leverage these insights to help steer future replicates toward desired outcomes. 
+Further, due to the number of replicates required for deep replay analyses, EC has the opportunity to lead the frontier of replay experiments over traditional labor-intensive wet-lab studies. 
+For example, \citet{escondoSummarizingPopulationsCharacterizing2026a} recently used a computational evolution model to empirically test the effect of population sampling methods on replay experiment outcomes. 
+Future EC replay studies could further refine replay methodologies for both computational and wet-lab experiments. 
+
+%Surprisingly, given EC's emphasis on challenging but clearly-defined desired outcomes, replay experiments are not yet widely applied in EC.
+%However, recent work has explored identify potentiating changes in a successful replicates (TODO detail?) \citep{ferguson2027identifying}.
+%Much untapped opportunity exists to explore possible further applications in understanding ``de-potentiating'' changes in unsuccessful replicates or changes that altered the probability of diversity collapse or bloat accumulation \citep{ferguson2027identifying}.
+%Another important area for future work is figuring out how to translate diagnostics from replay experiments in existing runs into action-oriented interventions to shift subsequent evolutionary replicates in desired directions.
+
+%Because numerous replicates needed to sample possible evolutionary outcomes are generally cheaper than labor-iintensive wet lab contexts, EC has the opportunity to lead the frontiers of replay experiments in conducting ambitious projects.
+%Likewise, informed sampling procedures to reduce necessary replicate counts could also contribute back to replay experiment methodology useful in biology.
+
+% Replay experiments are powerful, but they are also expensive to perform --- particularly in wet-lab contexts, where numerous replicates are labor intensive.
+% Digital evolution, however, is ripe for replay experiments due to higher replicate counts, perfect record keeping, and the ability to manipulate organisms and populations. 
+
+%TODO @FergusonAJ \citet{ferguson2023potentiating,ferguson2027identifying}
+%Indeed, computational evolution can be used to refine replay methodologies [CITE]. 

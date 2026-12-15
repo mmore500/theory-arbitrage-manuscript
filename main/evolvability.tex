@@ -21,7 +21,7 @@ Evolution differs from random search due to mutational locality, the tendency fo
 This locality defines the geometry of \textit{genotype space} --- the composite arrangement of mutational neighborhoods over all possible genetic sequences \citep{fragata2019evolution,castle2021towards}.
 Although classically painted in only one or two dimensions \citep{mcleish2015there,greenbury2022structure,gordon1994evolution,gavrilets1997evolution}, genotype space is more accurately conceptualized as a dense network where each genotype abuts numerous single-mutant neighbors (Figure \ref{fig:fitness_landscapes}, left).
 
-For evolution by natural selection, fitness must vary across genotype space --- creating a \textit{fitness landscape} (Figure \ref{fig:fitness_landscapes}, middle) \citep{pitzer2012comprehensive}.
+For evolution by natural selection, fitness must vary across genotype space --- creating a \textit{fitness landscape} (Figure \ref{fig:fitness_landscapes}, middle) \citep{pitzer2012comprehensive,wright1932roles,kauffman1987towards}.
 Where fitness can vary (e.g., ecological or environmental fluctuations \citep{olson2014dynamic,kaplan2008end,dolson2021digital}), a fitness landscape may instead be termed a ``fitness seascape'' \citep{cairns2022strong,mustonen2009fitness}.
 Often, it is useful to decompose genotype-fitness relationships to isolate the \textit{genotype-phenotype map} (Figure \ref{fig:fitness_landscapes}, right) \citep{ahnert2017structural,aguilar2018architecture,stadler2003landscapes}.
 Biological phenotype (i.e., observable traits) can often be more conveniently and consistently measured than fitness \citep{chen2022environmental,ahnert2017structural,wagner2011pleiotropic,aguilar2018architecture}.
@@ -29,15 +29,16 @@ In EC, genotype-phenotype relationships cover indirect encoding techniques, whic
 
 Given its strong influence on realized variation, the structure of adaptive landscapes acts as a core determinant of evolutionary outcomes.
 Though evolutionary adaptation progresses most efficiently on landscapes that are monotonic and smooth, such conditions rarely occur.
-Instead, adaptive landscapes often exhibit extensive \textit{ruggedness} \citep{papkou2023rugged,reidys2001neutrality} and \textit{neutrality} (or near-neutrality) \citep{kimura1983neutral,kimura1991neutral,ohta1992nearly,ohta2002near}.
+Instead, adaptive landscapes often exhibit extensive \textit{ruggedness} \citep{papkou2023rugged,weinreich2006darwinian,fortuna2017genotype} and \textit{neutrality} \citep{reidys2001neutrality,schuster1994sequences,wilke2001evolution} in both biological and artificial systems. A rugged landscape contains numerous local peaks and valleys resulted from epistasis, or interactions among mutations. Such ruggedness can constrain accessible evolutionary paths and trap populations at local optima. Neutrality, on the other hand, connects genotypes of similar fitness into neutral networks, allowing populations to accumulate cryptic genetic variations and explore broader regions of the landscape . Both ruggedness \citep{bank2022epistasis,vassilev2000information,merz2000fitness,malan2009quantifying,davidor1990epistasis,rochet1997critical} and neutrality \citep{paaby2014cryptic,galvan-lopez2011neutrality,smith2002fitness,ebner2001neutral,banzhaf1994genotypephenotypemapping,yu2001neutrality,elena2008effect}  have been extensively studied in evolutionary biology and EC.
+
+% @SLS may need a better transition sentence
 Even where evolutionary exploration is aided by the mutational dimensionality of large genomes \citep{franke2011evolutionary,greenbury2022structure}, drift effects \citep{reidys2001neutrality,ahnert2017structural,croitoru2022punctuated,galvanlopez2011neutrality,jorg2008neutral,huynen1996smoothness,shackleton2000investigation,huynen1996exploring,amitai2007latent,banzhaf2006evolution,hu2025neutrality,oliveto2017how,wagner2008robustness,wagner2013robustness,masel2010robustness,hu2018neutrality}, and far-reaching jumps via recombination \citep{li2024rapid,doerr2008crossover,fogel1994effectiveness} --- scarcity of available beneficial mutations can nonetheless meaningfully impede adaptation \citep{martin2013multiple,steinberg2016environmental,li2025probability,bank2022epistasis,neidhart2014adaptation,orr2005genetic,bershtein2008advances,van1999neutral}.
 
 A particularly important application of adaptive landscape theory is in the study of \textit{evolvability} --- the capability of a population to produce adaptive genetic variation \citep{payne2018causes,kirschner1998evolvability,wilder2015reconciling,pigliucci2008evolvability}.
 \unskip\footnote{%
 In addition to local adaptive landscape topology, within-population heterogeneity can also factor in to discussions of evolvability \citep{wilder2015reconciling,houle1992comparing}.
 }
-Somewhat orthogonal perspectives are brought to evolvability by evolutionary computation and evolutionary biology.
-In EC, where alternate genotype-phenotype maps freely originate, it can make sense to consider evolvability as a global property of a given representation \citep{tarapore2015evolvability}.
+Evolutionary computation and evolutionary biology often emphasize evolvability at different scales. In EC, representations and genotype-phenotype mappings are design choices, so evolvability is often evaluated globally: does a representation systematically generate viable and useful variation across a problem domain? In biology, by contrast, the underlying molecular representation is largely fixed, shifting attention toward local variation among mutational neighborhoods within an enormous genotype space. This distinction is not merely semantic; it determines which quantities are measured, which interventions are possible, and how claims about evolvability should be compared across fields. \citep{tarapore2015evolvability}.
 By contrast, because known life adheres to a common DNA/RNA representation \citep{aguirre2018networked}, counterfactuals are more limited in biology \citep{zhang2015evolution}.
 Thus, to evolutionary biologists, evolvability is more naturally framed as a property of localized regions within a large genotype space \citep{wagner2017information,wagner2023evolvability}.
 
@@ -46,10 +47,10 @@ In this spirit, we review work across both fields to highlight opportunities ---
 
 \subsection{Evolvability: Mapping-based Perspective}
 
-Owing to the objective-oriented nature of EC, interest in evolvability largely revolves around premature convergence --- problems where evolution gets stuck \citep{crepinsek2013exploration,andre2001improvement,bongard2010guarding,pandey2014comparative,squillero2016divergence}.
+In evolutionary computation, evolvability is often treated as an engineering property of representation: a good encoding should not merely preserve current performance, but should systematically bias variation toward viable and useful novelty \citep{crepinsek2013exploration,andre2001improvement,bongard2010guarding,pandey2014comparative,squillero2016divergence}. This framing contrasts with evolutionary biology, where evolvability is typically analyzed as an emergent property of local genotype-space structure rather than as a globally designed feature.
 In addition to numerous \textit{ad hoc} remedies \citep{ragusa2022augmenting,wang2018population,dang2016selfadaptation,fogel1994introduction,fouskakis2002stochastic,kirkpatrick1983optimization,de2015money,doerr2014impact}, dead-end outcomes can be addressed by rearranging search space.
 
-In this vein, numerous  mechanistic properties of an ``evolvable'' representation that can support such innovation have been proposed \citep{moreno2017evolvability}:
+In this vein, numerous  mechanistic properties of an ``evolvable'' representation that can support such innovation have been proposed \citep{moreno2017evolvability}. These proposed mechanisms can be grouped into three broad functions: insulating existing function from disruption, expanding the set of viable alternatives, and biasing variation toward structured phenotypic directions.
 \begin{itemize}
 \item \textit{modularity} and \textit{weak linkage}, mechanistic decoupling between phenotypic traits that allows them to vary independently or interact via high-level interfaces \citep{kirschner1998evolvability,downing2015intelligence,kashtan2005spontaneous,kashtan2007varying,wilder2015reconciling,owens2003quest};
 \item \textit{degeneracy}, overlapping function among structurally distinct elements which can enhance opportunity for variation \citep{whitacre2010degeneracy,wagner2003evolutionary};
@@ -78,7 +79,7 @@ Learned mutational operators have also been proposed to similar effect \citep{le
 \subsection{Evolvability: Neighborhood-based Perspective}
 
 Compared to EC, biological genotype space is staggeringly, exponentially vast \citep{stadler2007fitness,de2014empirical}.
-For instance, for even just 20-site RNA strands, upwards of $10^{18}$ mutational paths exist between any pair \citep{greenbury2022structure}.
+For instance, for even just 20-site RNA strands, upwards of $10^{18}$ shortest  mutational paths exist between any pair \citep{greenbury2022structure}.
 Despite dense mutational connectivity, the vastness of sequence space affords numerous self-contained neighborhoods \citep{wagner2017information}.
 For instance, in a 20-site strand, upwards of 2.59 million sequences exist such that all are at least 5 mutations apart; for 40, 400, and 4,000 site strands, the lower bound on sequences at least 25\% mutually distinct grows to $2.03 \times 10^{11}$, $4.64 \times 10^{97}$, and $9.60 \times 10^{956}$ \citep{gilbert1952comparison,varshamov1957estimate}.
 \unskip\footnote{%
@@ -114,8 +115,8 @@ Natural history proves sophisticated evolvability can emerge with no explicit de
 
 While unsupervised learning theory offers a tantalizingly concise and general perspective on evolvability, it is also --- at face value --- highly artificial.
 However, promising recent work has taken key steps in identifying biologically plausible mechanisms that may indeed allow evolution to ``learn'' from past environments \citep{kouvaris2017evolution,watson2016how,watson2014evolution}.
-Much biological detail remains to be incorporated, however, as do notable contemporary developments in machine learning theory --- such as double descent, a surprising phenomenon where model expansion beyond the interpolation threshold can reduce overfitting, rather than worsening it \citep{belkin2019reconciling,rocks2022memorizing,nakkiran2021deep}.
-Given extensive existing involvements \citep{kouvaris2017evolution,szilagyi2020phenotypes,mitchell2025genomic,watson2016how,watson2014evolution}, opportunity is ripe for continued collaboration and leadership by EC practitioners on this front.
+Much biological detail remains to be incorporated, however, as do notable contemporary developments in machine learning theory --- such as double descent, a surprising phenomenon where model expansion beyond the interpolation threshold can reduce overfitting, rather than worsening it \citep{belkin2019reconciling,rocks2022memorizing,nakkiran2021deep,frank2026generalization}.
+Given extensive existing contributions \citep{kouvaris2017evolution,szilagyi2020phenotypes,mitchell2025genomic,watson2016how,watson2014evolution}, opportunity is ripe for continued collaboration and leadership by EC practitioners on this front.
 
 More generally, progress is needed towards a systematic taxonomy of second-order selection effects \citep{gajewski2019evolvability,mengistu2016evolvability,hu2010evolvability}.
 Ideally, from a biological perspective, such theory would predict under what conditions a population would localize to different boundary genotypes \citep{kussell2006polymerpopulation}.

@@ -1,15 +1,65 @@
-\subsection{Adaptive Momentum}
+\subsection{The Tempo of Evolution and Adaptive Momentum}
 \label{sec:adaptive-momentum}
+% The Tempo of Evolution and Adaptive Momentum
 
 % suggested cite @amlalejini: \citet{stein2026selective}
 
-Newer advances in evolutionary theory, however, provide rich opportunities for new advances in evolutionary computation.
-One recent advancement, the theory of adaptive momentum \citep{bohm2024reduced}, is so named because it explains the tendency for populations that have not yet converged to discover beneficial mutations at a faster rate than populations that have converged.
+% -- The tempo of evolution: gradualism and punctuated equilibrium --
+In 1972, Eldredge and Gould proposed the theory of punctuated equilibrium as an alternative to ``phyletic gradualism'' [cite - Eldredge and Gould 1972].
+Phyletic gradualism describes evolution as gradual process, wherein new species originate from small, periodic changes in a population. 
+As argued by Eldredge and Gould, ``the history of life is more adequately represented by a picture of punctuated equilibria,'' where long periods of stasis are interrupted by rapid and episodic speciation events [cite]. 
+Updated to account for advances in our understanding of genetics, gradualism and punctuated equilibrium endure as broadly helpful frameworks for thinking about the tempo of evolutionary adaptation. 
+Examples of both modes of evolution have been documented in natural and laboratory systems [citations]. 
+In EC, Croitoru et al. showed that a simple genetic algorithm demonstrates periods of both punctuated equilibrium and gradualism [cite].
+Indeed, in any given year of the Genetic and Evolutionary Computation Conference, we can likely find examples of both modes of evolution in the many published fitness over time plots [e.g., citations].
+% @aml: could say something about premature convergence and how it fits into punctuated equilibrium. as written, feels a little roughed in.
+For example, in EC, we often view populations that experience long periods of unchanged fitness (lower than what would be considered satisfactory) as having prematurely converged to a suboptimal solution.
+Under the lens of punctuated equilibrium, this outcome is intrinsic to adaptive evolution.
+EC practitioners would likely prefer that their systems exhibit gradualism (i.e., visible search progress) or punctuated equilibrium with sufficiently frequent episodes of rapid evolutionary adaptation.
 
-When a population is in the midst of a non-equilibrium transition, such as the selective sweep of a beneficial mutation, a territory range expansion, or a carrying capacity increase, some lineages experience weakened purifying selection.
-If a deleterious mutation arises on one of those lineages, it is less likely to be purged.
-Once the population has completed its transition, purifying selection acts with equal strength on all lineages once again.
-Therefore, from the same genetic starting point, a population experiencing one of these transitions will more easily escape a local optimum than a converged population.
-Furthermore, since the selective sweep of a beneficial mutation is one of these transitions, a cascade of local optima escapes is possible, leading to the appearance of adaptive momentum.
-One surprising feature of adaptive momentum is that in multidimensional landscapes, adaptation along one axis can promote discoveries along others.
-This last property of adaptive momentum makes it extremely potent in high-dimensional fitness landscapes.
+% -- Thinking about what mechanisms control the tempo of evolution --
+Perhaps more relevant to EC than determining whether evolution is dominated by slow, gradual changes or rare bursts of change is considering the implications of as well as the conditions that influence the tempo of evolutionary adaptation. % @AML: <- clunky sentence
+% EC practitioners would likely prefer that their systems exhibit gradualism (i.e., visible search progress) or punctuated equilibrium with sufficiently frequent episodes of rapid evolutionary adaptation. 
+Environmental change as well as complex interactions between mutations have been invoked to explain when we might see punctuated equilibrium [citations from Cliff's paper], and indeed, these mechanisms are often invoked in EC to explain an EC system's behavior or to justify design choices [citations]. 
+Adaptive momentum is an emerging theoretical framework that explains the varied rates of evolution observed under punctuated equilibrium. % that is likely to further inform our understanding of evolutionary search dynamics in EC. 
+% without needing to invoke environmental change or complex interactions between mutations.
+
+% -- Adaptive momentum --
+Adaptive momentum emphasizes the importance of transitional periods of fitness disequilibrium within a population. 
+During periods of fitness disequilibrium, selectively advantaged (i.e., greater fitness) lineages experience relaxed purifying selection. 
+That is, individuals from selectively advantaged lineages are still likely to outcompete individuals from non-advantaged lineages, even if they have accumulated some deleterious mutations.
+This increased mutational buffering allows for the accumulation of some deleterious mutations via genetic hitchhiking, which consequently, can lead to greater genetic exploration and increased potential to cross fitness valleys [citations]. 
+Evolutionary adaptations that arise as a result of this period of increased exploration can sustain continued fitness disequilibrium in a population until the population stabilizes (e.g., via coalescence) at a new equilibrium (as shown in Figure [x] in [cite]).  
+Once a population stabilizes at a new fitness equilibrium, purifying selection acts with equal strength on all lineages once again. 
+Fitness disequilibrium in a population can be triggered in many ways, including the selective sweep of a beneficial mutation, environmental change, or an increase in carrying capacity. 
+
+When applied in the context of EC, a population in a state of fitness disequilibrium will more easily escape a local optimum than a converged population.
+% Furthermore, since the selective sweep of a beneficial mutation is one of these transitions, a cascade of local optima escapes is possible, leading to the appearance of adaptive momentum.
+The strength of adaptive momentum can increase in high-dimensional search spaces, as adaptations along one dimension can promote discoveries in others.
+The adaptive momentum lens can help to expand our theoretical understanding of why certain evolutionary operators that create disequilibrium within a population in EC are effective and can additionally inspire new evolutionary search techniques that intentionally induce disequilibrium for increased search space exploration (e.g., super explorers [cite]).
+
+% One surprising feature of adaptive momentum is that in multidimensional landscapes, adaptation along one axis can promote discoveries along others.
+% This last property of adaptive momentum makes it extremely potent in high-dimensional fitness landscapes.
+
+% Lineages can experience weakened selection when a population undergoes a disequilibrating transition, such as the selective sweep of a beneficial mutation, a territory range expansion, or an increase in carrying capacity.
+ 
+% @aml bookmark
+% When a population is in the midst of a non-equilibrium transition, such as the selective sweep of a beneficial mutation, a territory range expansion, or a carrying capacity increase, some lineages experience weakened purifying selection.
+% If a deleterious mutation arises on one of those lineages, it is less likely to be purged.
+% Once the population has completed its transition, purifying selection acts with equal strength on all lineages once again.
+
+
+
+
+
+% Original text:
+% Newer advances in evolutionary theory, however, provide rich opportunities for new advances in evolutionary computation.
+% One recent advancement, the theory of adaptive momentum \citep{bohm2024reduced}, is so named because it explains the tendency for populations that have not yet converged to discover beneficial mutations at a faster rate than populations that have converged.
+
+% When a population is in the midst of a non-equilibrium transition, such as the selective sweep of a beneficial mutation, a territory range expansion, or a carrying capacity increase, some lineages experience weakened purifying selection.
+% If a deleterious mutation arises on one of those lineages, it is less likely to be purged.
+% Once the population has completed its transition, purifying selection acts with equal strength on all lineages once again.
+% Therefore, from the same genetic starting point, a population experiencing one of these transitions will more easily escape a local optimum than a converged population.
+% Furthermore, since the selective sweep of a beneficial mutation is one of these transitions, a cascade of local optima escapes is possible, leading to the appearance of adaptive momentum.
+% One surprising feature of adaptive momentum is that in multidimensional landscapes, adaptation along one axis can promote discoveries along others.
+% This last property of adaptive momentum makes it extremely potent in high-dimensional fitness landscapes.
