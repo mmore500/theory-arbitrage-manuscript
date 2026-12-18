@@ -30,72 +30,69 @@
 % \item \citet{kondratyeva2019reconciling}
 % \item \citet{tian2019diversity} %Diversity assessment in MOO, not really biological
 % \end{itemize}
-Given the central role of diversity in problem-solving outcomes for evolutionary computation \citep{mcphee1999analysis,michalewicz1996genetic,gabor2021productive}, capability to measure diversity is of central importance to EC.
-This capability has applications not only in theory to understand how and why EC algorithms work, but also to the practitioner to diagnose the behavior of EC algorithms on a particular problem.
+Given the critical role of population diversity in shaping search success \citep{mcphee1999analysis,michalewicz1996genetic,gabor2021productive}, measuring diversity is of central importance to EC, both to understanding in general how and why EC algorithms work and to diagnosing specific behaviors of search on particular problems.
 
-Most existing approaches to describing diversity in EC focus on describing the content of a population at a single point in time.
-The most common observational approaches to diversity maintenance mirror operational mechanisms used to assess individuals' marginal contributions to diversity (Section \ref{sec:diversity-maintenance}), around describing the genetic content or phenotypic content of individuals \citep{hernandez2022can,nguyen2006brief}.
-The simplest version of these metrics is simply a count of unique types or unique components \citep{jackson2010promoting,mcphee1999analysis}.
+Most existing approaches to describing diversity in EC focus on the content of a population at a single point in time.
+The most common approaches quantify diversity in terms of a population's aggregate genetic content or phenotypic attributes \citep{hernandez2022can,nguyen2006brief}.
+One approach is simply to count unique types or unique components \citep{jackson2010promoting,mcphee1999analysis}.
 Other approaches employ metrics that account for how evenly individuals are distributed across types, such as Shannon diversity \citep{burke2002advanced,burke2004diversity}.
-More nuanced metrics are also used that consider the level and distribution of similarity among different types in the population \citep{morrison2002measurement,corriveau2012review,smit2011population}.
+More nuanced metrics are also used that consider relationships among different types in the population \citep{morrison2002measurement,corriveau2012review,smit2011population}.
 
-These approaches to measuring diversity have direct analogs in biological studies of diversity, under the banner of $\alpha$, or compositional, diversity \citep{noss1990indicators,fisher1943relation}.
-Counting the number of unique types present in the population corresponds to a ``richness'' measure in biological parlance \citep{magurran2021measuring}.
+These approaches to measuring diversity in EC have direct analogs in biological studies, under the banner of $\alpha$ (compositional) diversity \citep{noss1990indicators,fisher1943relation}.
+In biological parlance, counting unique types corresponds to a ``richness'' measure \citep{magurran2021measuring}.
 As is the case in EC, compositional measures such as Shannon entropy that take into account relative abundances are also widely used \citep{magurran2021measuring}.
 Such indices differ in how strongly they weight common versus rare types, and \citet{hill1973diversity} showed that a broad family of them (including richness, Shannon entropy, and Simpson diversity) can be unified under a common mathematical framework.
 \citet{jost2006entropy} suggests transformation of such metrics to effective species counts, to provide better interpretability and interoperability.
-While biodiversity analyses often operate at the level of species, such measures are also considered with respect to the genetic composition of a population, such as the variation among individuals in their alleles, typically quantified as heterozygosity or nucleotide diversity \citep{nei1973analysis}.
+Though biodiversity analyses often operate at the level of species, such measures are also considered with respect to the genetic composition of a population, such as the variation among individuals in their alleles, typically quantified as heterozygosity or nucleotide diversity \citep{nei1973analysis}.
 
-In an aspect of diversity less commonly considered within EC, biologists are also interested in structural aspects of biodiversity --- so-called $\beta$ diversity \citep{noss1990indicators,whittaker1960vegetation}.
+In an aspect of diversity less commonly considered within EC, biologists are also interested in between-community variation --- so-called $\beta$ diversity \citep{noss1990indicators,whittaker1960vegetation}.
 % whittaker1972evolution?
-This framing of diversity looks specifically at how communities and assemblages differ from each other, essentially how uniform --- or disparate --- different ecological assemblages are from one another.
-Such framings only make sense where the idea of local structure is well-defined, and thus may be pertinent to EC in scenarios where such structure exists, such as island models or quality-diversity schemes.
+This framing of diversity looks specifically at how uniform --- or disparate --- different local assemblages are from one another.
+Such framings only make sense where the idea of local structure or temporal turnover is well-defined, and thus may be pertinent to EC in scenarios such as island models or quality-diversity schemes.
 
-Another important aspect of diversity commonly considered in biology is ancestral history \citep{faith1992conservation}.
-Such measures account for not only individuals in the current population, but also their evolutionary history \citep{tucker2018relationship}.
-A huge quantity of overlapping metrics to quantify aspects of phylogenetic structure have arisen, but they can generally be considered across three dimensions: richness (how much evolutionary history is represented), divergence (how much evolutionary distance exists between taxa), and regularity (how symmetrical patterns are within the tree) \citep{tucker2016guide}.
+Another aspect of diversity commonly considered in biology is ancestral history \citep{faith1992conservation}.
+\unskip\footnote{%
+Although discussion here focuses on asexual populations which create strictly branching phylogenetic trees (akin to biological species trees), a more general class of phylogenetic networks can be constructed to account for recombination.
+Such reticulated phylogenetic networks represent a distinct area of evolutionary analysis, covered in Section \ref{sec:recombination}.
+}
+Corresponding measures account for not only individuals present in the current population, but also for their evolutionary history \citep{tucker2018relationship}.
+A huge quantity of overlapping metrics to quantify aspects of phylogenetic structure have arisen, but they can generally be described across three dimensions: \textit{richness} (how much evolutionary history is represented), \textit{divergence} (how much evolutionary distance exists between taxa), and \textit{regularity} (how symmetrical patterns are within the tree) \citep{tucker2016guide}.
 In biological work, such metrics have proven a useful proxy for functional trait diversity, better explaining ecosystem productivity and stability than taxonomic richness alone \citep{webb2002phylogenies,cadotte2008evolutionary,srivastava2012phylogenetic}.
 
-Given the parallels in ancestry structure between digital and biological evolution, such ancestral information can also meaningfully describe and reflect evolutionary processes \textit{in silico} \citep{dolson2020interpreting,shahbandegan2022untangling,hernandez2022can}.
-Existing work has explored two particular phylogenetic diversity metrics in EC:
+Given the parallels in ancestry structure between digital and biological evolution, phylogenetic history has also proven useful to describe evolutionary processes \textit{in silico} \citep{dolson2020interpreting,shahbandegan2022untangling,hernandez2022can}; existing work in EC has explored:
 \begin{itemize}
-    \item \textit{pairwise distance:} the ancestral distance between pairs of nodes corresponding to the individuals in the population \citep{webb2002phylogenies}; and
-    \item \textit{evolutionary distinctiveness:} a score calculated by dividing the age of each branch in the phylogenetic tree by the number of nodes it leads to and then summing these values along the path from the individual to the root --- reflecting how evolutionarily unique individuals are across the tree \citep{isaac2007mammals}.
+    \item \textit{pairwise distance:} ancestral divergence between pairs of individuals in a population \citep{webb2002phylogenies}; and
+    \item \textit{evolutionary distinctiveness:} a score calculated by dividing the age of each branch in a phylogenetic tree by its number of descendant tips and then summing these values along the path from each individual to the root --- reflecting how evolutionarily unique individuals are across the tree \citep{isaac2007mammals}.
 \end{itemize}
 
-Using these metrics, \citet{hernandez2022can} demonstrated that phylogenetic analysis provides distinct information not captured by snapshot phenotypic diversity metrics. % @MAM what about genetic diversity?
-Evaluating five selection schemes on several fitness landscapes, phenotypic richness (i.e., number of unique phenotypes in the final population) and mean pairwise phenotypic distance did not exhibit strong correlation with phylogenetic diversity.
+Using these metrics, \citet{hernandez2022can} demonstrated phylogenetic analysis to provide distinct information not captured by snapshot phenotypic diversity metrics. % @MAM what about genetic diversity?
+Evaluating five selection schemes on several fitness landscapes, phenotypic richness (i.e., number of unique phenotypes in the final population) and pairwise phenotypic similarities did not exhibit strong correlation with phylogenetic diversity.
 Further, examining how both types of diversity changed over time revealed that they exhibited largely independent behaviors across longer temporal scales.
-Further investigation confirmed that this trend generalized across different phenotypic and phylogenetic diversity metrics, strongly suggesting that phylogenetic diversity provides novel information that phenotypic diversity does not.
+% Further investigation confirmed that this trend generalized across different phenotypic and phylogenetic diversity metrics, strongly suggesting that phylogenetic diversity provides novel information that phenotypic diversity does not.
 
-\citet{hernandez2022can} also tested whether one type of diversity can be predictive of another.
-This relationship was demonstrated using transfer entropy, a measure in information theory that captures the flow of information from one variable to another \citep{schreiber2000measuring}.
+\citet{hernandez2022can} also tested whether one type of diversity can be predictive of another via transfer entropy analysis \citep{schreiber2000measuring}.
+% Transfer entropy is a measure in information theory that captures the flow of information from one variable to another \citep{schreiber2000measuring}.
 % Specifically, given two variables $X$ and $Y$, transfer entropy measures how much information past values of $Y$ provide about future values of $X$ beyond what is already explained by the past values of $X$.
-Using this approach, it was shown that phylogenetic diversity can be a predictor of future phenotypic diversity.
-Similar analysis also revealed that phylogenetic diversity can also be predictive of potential for future evolutionary innovations.
-For selection schemes incorporating diversity maintenance protocols, phylogenetic diversity exhibits a stronger transfer entropy relationship with future fitness gains than phenotypic diversity, thus providing a stronger predictor of future optimization success \citep{hernandez2022phylogenetic}.
-This predictive power appears strongest in scenarios involving deceptive fitness landscapes, where early adaptation severely constrains later evolutionary discovery \citep{shahbandegan2022untangling}.
+This analysis demonstrated that phylogenetic diversity can be a predictor of future phenotypic diversity.
+Similar analysis also revealed that phylogenetic diversity can also be a predictor of future evolutionary innovations.
+In particular, for selection schemes incorporating diversity maintenance protocols, phylogenetic diversity better predicted future fitness gains than phenotypic diversity \citep{hernandez2022phylogenetic}.
+Phylogenetic diversity's predictive power appears strongest in scenarios involving deceptive fitness landscapes, where early adaptation heavily constrains later evolutionary discovery \citep{shahbandegan2022untangling}.
 
 Together, these findings suggest that monitoring phylogenetic diversity can provide useful early indicators of an algorithm's potential to discover global optima before it is run for thousands of generations.
-Consequently, this approach can help choose the right evolutionary algorithm for an optimization problem, or enable the early identification of runs that are unlikely to be successful, reducing the need for computationally expensive long-term executions.
-The capability of selection schemes to maintain phylogenetic diversity has also provided a valuable means to characterize their performance from a more theoretical bent \citep{dolson2018ecological}.
+This approach might also help choose the right evolutionary algorithm for an optimization problem.
+From a theoretical bent, the capability of selection schemes to maintain phylogenetic diversity has also provided a valuable means to characterize their performance \citep{dolson2018ecological}.
 
 Existing phylogeny-based work in EC has only scraped the tip of what is possible in modern phylogenetic analysis.
-Notably, modern work fits sophisticated statistical models to trees that take into account the distribution of traits across the tree in addition to topology.
-Bayesian methods can be used to test specific hypotheses directly in a rigorous manner.
-These methods not only allow diversity to be assayed, but allow visibility into a broad spectrum of population- and organism-level dynamics \citep{genthon2023cell,levy2015quantitative,stadler2013recovering,moreno2025ecology,lewinsohn2023statedependent,nozoe2017inferring}.
-A rich ecosystem of existing bioscience software exists to support phylogenetic analyses and visualizations \citep{moreno2024dendropy,talevich2012biophylo,huertacepas2016ete,aton2026scikitbio,kelleher2019inferring,moshiri2025compacttree,moshiri2020treeswift,ryneches2018suchtree,eaton2019toytree,moreno2026phyloframe,paradis2018ape,lalejini2019data,yu2016ggtree,zanini2025iplotx,sanderson2022taxonium,vaughan2017icytree}.
-\unskip\footnote{%
-Importantly, a limitation of this work is that it focuses on asexual populations which create strictly branching phylogenetic trees, rather than a more general class of phylogenetic networks when recombination is involved.
-Asexual trees also apply to populations using speciation techniques, which produce species trees.
-Reticulated phylogenetic networks represent a distinct area of evolutionary analysis, covered in Section \ref{sec:recombination}.
-}
+Such work fits sophisticated statistical models that take into account the distribution of traits across the tree and apply Bayesian methods to rigorously test proposed hypotheses.
+Such methods go beyond measuring diversity to provide visibility into a broad spectrum of population- and organism-level dynamics \citep{genthon2023cell,levy2015quantitative,stadler2013recovering,moreno2025ecology,lewinsohn2023statedependent,nozoe2017inferring}.
+% A rich ecosystem of existing bioscience software exists to support phylogenetic analyses and visualizations \citep{moreno2024dendropy,talevich2012biophylo,huertacepas2016ete,aton2026scikitbio,kelleher2019inferring,moshiri2025compacttree,moshiri2020treeswift,ryneches2018suchtree,eaton2019toytree,moreno2026phyloframe,paradis2018ape,lalejini2019data,yu2016ggtree,zanini2025iplotx,sanderson2022taxonium,vaughan2017icytree}.
 
 While the contributing factors to biodiversity and its causal implications on evolutionary processes are of great interest in their own right \citep{fine2015ecological,stein2014environmental,rabosky2013diversitydependence}, bioscience also has great interest in interventionist questions related to biodiversity, akin to those faced in EC.
-Given the rapid loss of diversity in the anthropogenic era, tracking this diversity has become a race against the clock to be able to assess the impacts of anthropogenic change and to prioritize response measures (what interventions will have the greatest benefit to diversity) \citep{pimm2014biodiversity,isaac2007mammals}.
+Given the rapid loss of diversity in the anthropogenic era, an urgent need exists to prioritize conservation response measures with the greatest expected benefit to diversity \citep{pimm2014biodiversity,isaac2007mammals}.
 As such, much value stands to be gained from rich exchanges between EC and bioscience on the topic of promoting biodiversity.
-We can use diversity measures to make runtime decisions (synchronize with cites from previous subsection) --- and we can do more runtime stuff.
-We can do algorithm selection, diagnosis with recommendation.
-Running on the diagnostic landscapes while measuring diversity.
-That can give you a measure of what problem the would be good for.
-Use diversity metrics on different selection schemes to characterize something about a problem.
+
+% We can use diversity measures to make runtime decisions (synchronize with cites from previous subsection) --- and we can do more runtime stuff.
+% We can do algorithm selection, diagnosis with recommendation.
+% Running on the diagnostic landscapes while measuring diversity.
+% That can give you a measure of what problem the would be good for.
+% Use diversity metrics on different selection schemes to characterize something about a problem.
