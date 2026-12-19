@@ -2,8 +2,7 @@
 \label{sec:coevolution}
 
 % @AML Need to pick co-evolution vs coevolution to be consistent for entire manuscript.
-Evolutionary computation has drawn inspiration from coevolutionary dynamics such as predation \citep{willkens2022evolving,popovici2012coevolutionary,ficici2000gametheoretic}, parasitism \citep{hillis1990coevolving,cliff1995tracking}, competition \citep{stanley2004competitive}, and mutualism \citep{wang2019paired,bucci2005identifying,bucci2003mathematical,bucci2003focusing,watson2003computational,watson2001coevolutionary}.
-However, the specific form of coevolutionary relationship plays an often underappreciated role in these algorithms.
+Evolutionary computation has drawn extensive inspiration from coevolutionary dynamics such as predation \citep{willkens2022evolving,popovici2012coevolutionary,ficici2000gametheoretic}, parasitism \citep{hillis1990coevolving,cliff1995tracking}, competition \citep{stanley2004competitive}, and mutualism \citep{wang2019paired,bucci2005identifying,bucci2003mathematical,bucci2003focusing,watson2003computational,watson2001coevolutionary}.
 
 % @AML context for 'classic framing' wasn't clear
 Under classic coevolutionary algorithm framing, evolutionary interactions between coevolving entities (e.g., solutions, solution components, training cases, \textit{etc.}) are transient \citep{potter2000cooperative,ma2018survey,pan2022effective,gong2015distributed,goh2009competitivecooperative,antonio2017coevolutionary,hancer2025survey,wiegand2004analysis,garciapedrajas2005cooperative,wiegand2001empirical,byrski2015evolutionary,gonzalez2025dynamic}.
@@ -17,59 +16,43 @@ Under classic coevolutionary algorithm framing, evolutionary interactions betwee
 %Mutualistic symbiosis frequently also involves vertical transmission, where the host offspring is infected with the symbiont's offspring near birth.
 %Vertical transmission is most often in the context of a host/symbiont system, i.e., when there is a strong asymmetry in the size and lifespan of the partners.
 %This mode of transmission enables the offspring of the partners to continue the same mutualistic relationship in terms of the shorter of the two lifespans.
-
 %For example, it has previously been shown that parasites can increase host behavioral complexity through the Population-Genetic Memory Hypothesis and Red Queen dynamics \citep{ladle1992parasites,zaman2014coevolution}.
 % TODO It has also been hypothesized that the presence of both mutualistic and parasitic interactions in the same system could increase evolved host complexity beyond what the host would reach with only one type of interaction due to the more complex selection pressures from multiple interactions \citep{willkens2022evolving}.
 %Theory can also predict the parasitism-mutualism spectrum \citep{vostinar2019spatial,johnson2021coevolutionary}.
-
 %Parasite populations suppress fitness for genotypes in large sections of the fitness landscape, making the host populations adapt towards new alternate genotypes \citep{gupta2022hostparasite,zaman2014coevolution,kussell2006polymerpopulation,kumawat2021architecture}.
 %This host-parasite feedback has also been shown to aid evolvability in some cases, leading to the emergence of hosts with a genotype that changes phenotype with a single point mutation, and has a larger number of such point mutations that do change phenotype \citep{zaman2014coevolution}.
-
-
-
 % Kai "putting cophylo text in" zone:
-
-However, many coevolutionary relationships studied in biology persist over generations (e.g. symbiotic interactions, localized predator--prey interactions, etc.).
-Because which partner an individual interacts with impacts its fitness and coevolutionary trajectory, researchers of biological coevolution are interested in identifying which historical partners interacted when, and for how long.
-Researchers can use cophylogenetic tools to do so.
-These tools examine phylogenetic trees of each interacting population and the set of interacting tips, and generally return either a measure of cophylogenetic congruence (the trees are similar and interactions are between tips at equivalent positions) or rate of cospeciation.
+However, many coevolutionary relationships studied in biology persist over multiple generations due to endosymbiosis (one organism living inside another) or shared local habitat.
+A key tool for characterizing such coevolution is cophylogeny analysis, which compares ancestry trees between interacting populations to test whether ancestry is mirrored between interacting partners (cophylogenetic congruence).
 
 %A commonly used definition of coevolution requires populations to evolve traits in response to each other (\textit{reciprocally}) and at the same time (\textit{simultaneously}) to qualify as ``coevolutionary'' (this definition is popularly attributed to \cite{janzen1980when}, but see \cite{yoder2025dont}). Coevolutionary researchers are consequently concerned with demonstrating simultaneous divergence of interacting populations. To do so, researchers can turn to cophylogenetic tools. These examine phylogenetic trees of each interacting population and the set of interacting tips, and generally return either a measure of cophylogenetic congruence (the trees are similar and interactions are between tips at equivalent positions) or rate of cospeciation.
 
 
-The utility of cophylogenetic analysis has been demonstrated in studies of symbiotic coevolution. % @KMJ: trying to get a slightly smoother flow about why we're talking about symbiotic cophylogenies  (reframe from "it's useful in symbiosis research" -> "the fact that it's useful in symbiosis research is an example of it being useful in general")
+In studies of symbiotic coevolution, % @KMJ: trying to get a slightly smoother flow about why we're talking about symbiotic cophylogenies  (reframe from "it's useful in symbiosis research" -> "the fact that it's useful in symbiosis research is an example of it being useful in general")
 %In studies of symbiotic coevolution, cophylogenetic analyses let us investigate the extent to which partners affect each other's evolutionary history.
-For instance, a higher rate of host--symbiont cophylogenetic congruence might indicate barriers to symbiont movement between hosts, either through lack of opportunity or incompatibility with distant hosts \citep{reed1997host}.
-Cophylogenetic methods can also be used to compare patterns in coevolution between different kinds of relationships; meta-analyses claim that hosts and mutualists are more congruent than hosts and parasites \citep{trivellone2022field,hayward2021broadscale}.
-Two main classes of cophylogenetic tools are statistical/global-fit methods and event-based reconstruction methods \citep{charleston2014eventbased,blascocosta2021nextgen}.
+cophylogenetic congruence can indicate barriers to symbiont movement between hosts, either through lack of opportunity or incompatibility with distantly related hosts \citep{reed1997host}.
+Interestingly, across the tree of life, meta-analyses claim that cooperative coevolution may be more congruent than antagonistic scenarios \citep{trivellone2022field,hayward2021broadscale}.
 
-Global-fit methods investigate the overall level of congruence between host and symbiont trees.
-This approach is often motivated by a belief that similarity in partner tree structure indicates cospeciation \citep{hafner1988phylogenetic}.
+Cophylogenetic analysis may use either global-fit methods or event-based reconstruction methods \citep{charleston2014eventbased,blascocosta2021nextgen}.
+The former test for overall cophylogeny congruence, often motivated by a belief that similar partner trees reflect cospeciation \citep{hafner1988phylogenetic}.
 Methods include the $I_\mathrm{cong}$ index \citep{devienne2007congruence}, ParaFit \citep{legendre2002statistical}, and PACo \citep{balbuena2013paco}.
-
-However, trees which appear topologically similar are not necessarily proof of cospeciation \citep{devienne2007when}.
-Event-based reconstruction methods attempt to identify cophylogenetic events (such as cospeciation) by calculating a mapping of events that minimizes cost.
-Most tools focus on four main cophylogenetic events:
+Besides cospeciation, however, other confounding processes can also produce congruence \citep{devienne2007when}.
+This fact motivates event-based reconstruction methods, which directly infer the sequence of cophylogenetic events most likely to have produced a given tree pair, considering:
 \begin{enumerate}
-    \item \textit{cosepciation/codivergence,} interacting host and symbiont lineages diverge at the same time and together;
-    \item \textit{host switch,} a symbiont lineage associates with a host phylogenetically separated from the symbiont's historical host;
-    \item \textit{sorting/extinction}, a host lineage diverges but the symbiont lineage only associates with one of the resulting two host lineages; and
+    \item \textit{cospeciation/codivergence,} interacting partner lineages diverge together;
+    \item \textit{host switch,} a symbiont lineage jumps to a new, distantly related host lineage;
+    \item \textit{sorting/extinction}, a host lineage loses or fails to bring along its symbiont lineage; and
     \item \textit{duplication}, a symbiont lineage diverges but its host's does not.
-
 \end{enumerate}
 Methods include Jane \citep{conow2010jane}, Tarzan \citep{merkle2005reconstruction}, and TreeFitter \citep{ronquist1995reconstructing}.
-These methods generally require cospeciation to be the strictly least expensive event \citep{charleston2014eventbased}; however, cospeciation may be rarer than previously assumed \citep{devienne2013cospeciation}.
+One important limitation is that these methods generally require cospeciation to be the strictly most likely event \citep{charleston2014eventbased}, which may be less common than previously assumed \citep{devienne2013cospeciation}.
 
-Evolutionary computation work could use cophylogenetic analysis to diagnose failure modes of coevolution.
-\citet{algeddawy2010coevolution,algeddawy2012coevolution}, for instance, compared trees of coevolved manufacturing systems and products to identify missing solutions on either tree.
-Additionally, \citet{garbus2021phylogenyinformed,garbus2024accelerating} used ancestral interaction outcomes between coevolving components to improve interaction estimation.
-A further potential use for cophylogenetic analysis in evolutionary computation could include evaluating interaction generalizability; if a solution interacts well both with partners it has coevolved with and with partners that jump across the phylogeny, it may indicate an ability to generalize that is worth preserving.
-Another possible use is extinction analysis; if a subset of the cophylogeny continuously fails to codiverge (and instead has a high rate of extinction), it may indicate that a solution is incapable of following its partner and requires intervention to enable successful coevolution.
+In EC, cophylogenetic analysis may be used to diagnose failure modes of coevolution.
+\citet{algeddawy2010coevolution,algeddawy2012coevolution}, for instance, compared trees of coevolved products and manufacturing systems to identify orphaned offshoots (i.e., unmanufacturable products or unemployed manufacturing capabilities).
+In another vein, \citet{garbus2021phylogenyinformed,garbus2024accelerating} found that coevolving lineages' ancestral interactions could improve interaction estimation.
+Beyond these existing projects, cophylogenies might be used to monitor interaction generalizability (i.e., between distantly related partners) and in extinction analysis to screen for lineages where partnerships destabilize.
 
-More broadly, findings from biology can help us predict coevolutionary outcomes.
-For example, a parasite which is vertically transmitted (the parasite places its offspring into its host's offspring) may evolve to be less harmful to its host \citep{ewald1987transmission,bull1991selection}; however, cheap host immune response could prevent this deescalation \citep{shillcock2023vertical}.
-Coevolution with mutualists can also drive host diversification through niche expansion \citep{weber2014diversification}, while coevolution with parasites can increase host behavioral complexity through the Population-Genetic Memory Hypothesis and Red Queen dynamics \citep{ladle1992parasites,zaman2014coevolution}.
-It has also been hypothesized that the presence of both cooperative and antagonistic interactions in the same system could increase evolved organism complexity beyond what the organisms would reach with only one type of interaction due to the more complex selection pressures from multiple interactions \citep{willkens2022evolving,moran2019evolving,wechsler2022cheating}. % @KMJ both the Moran and Wechsler papers are more digital evolution-ish --- not sure if that's appropriate to include in a "be inspired by more bio work" paper?
+More broadly, existing theory offers wide-ranging insights on how coevolutionary structure shapes outcomes, ranging from the consequences of vertical transmission coupling lineage fates \citep{ewald1987transmission,bull1991selection,shillcock2023vertical} to the possible consequences of cooperation (e.g., host diversification through niche expansion \citep{weber2014diversification}), antagonism (e.g., host complexification through the Population-Genetic Memory Hypothesis and Red Queen dynamics \citep{ladle1992parasites,zaman2014coevolution}), and mixtures of the two (possible complexification via varied interactions) \citep{willkens2022evolving,moran2019evolving,wechsler2022cheating}. % @KMJ both the Moran and Wechsler papers are more digital evolution-ish --- not sure if that's appropriate to include in a "be inspired by more bio work" paper?
 
 
 % not included because of space reasons, but there are also a set of ABC methods which are sort of events-based-ish but usually which try to distinguish themselves
