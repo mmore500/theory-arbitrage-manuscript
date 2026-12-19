@@ -15,15 +15,15 @@ Coalescent theory stipulates that, though slowed by spatial structure, large pop
 Thus, stable long-term maintenance ultimately depends on balancing selection that protects rare minorities \citep{chesson2000mechanisms}.
 In ecology, such balancing is typically framed in terms of negative frequency-dependent selection (NFDS, i.e., scenarios where rare traits are advantaged) \citep{brisson2018negative,clarke1979evolution,wright1939distribution,levin1988frequency}, resource specialization \citep{tilman1980resources,chase2003ecological}, habitat requirements \citep{grinnell1917niche}, and niche occupancy \citep{hutchinson1957concluding}.
 
-Analogously, most successful diversity maintenance techniques operate by introducing ecological balancing among candidate solutions \citep{dolson2018applying,dolson2018ecological}.
+Analogously, most successful diversity maintenance techniques operate by introducing ecological balancing among candidate solutions \citep{dolson2018applying,dolson2018ecologicalpeerj}.
 Classical approaches --- such as crowding, niching, and fitness sharing --- favor candidate solutions on the basis of their rareness and distinctiveness \citep{mahfoud1996niching,petrowski1996clearing,dejong1975analysis,friedrich2009analysis}.
 Novelty search extends this strategy over cumulative population history \citep{lehman2011abandoning,pugh2016quality,lehman2011evolving}.
 EC algorithms have also mediated ecological interactions by resource competition (e.g., EcoEA \citep{goings2009ecological,goings2012ecologybased}) or by partitioning population capacity across habitat gradients (e.g., quality-diversity \citep{mouret2015illuminating,cully2018quality}).
 Other diversity maintenance schemes align to more elaborate biological analogies --- such as lexicase selection and its variants \citep{spector2012assessment,ferguson2020characterizing,boldi2024informed,lacava2016epsilonlexicase}, which analogize to environmental filters on survival encountered across randomized episodes.
 Other more artificial approaches to promoting diversity include explicit runtime consideration of ancestry information \citep{burlacu2019online,gabor2018inheritancebased,gabor2018preparing,burke2003increased,lalejini2024phylogenyinformed,lalejini2024runtime,murphy2008simple,burlacu2023population}.
 
-\citet{dolson2018ecological} reveal that, because most diversity maintenance algorithms are literal implementations of ecological dynamics, theoretical ecology can be directly imported to predict and explain the behavior of these algorithms.
-Indeed, in the late 1980s, researchers in theoretical ecology \citep{chesson1990macarthur} and evolutionary computation \citep{deb1989investigation} independently derived equivalent math to predict when coexistence would occur in their respective systems \citep{dolson2018ecological}.
+\citet{dolson2018ecologicalpeerj} reveal that, because most diversity maintenance algorithms are literal implementations of ecological dynamics, theoretical ecology can be directly imported to predict and explain the behavior of these algorithms.
+Indeed, in the late 1980s, researchers in theoretical ecology \citep{chesson1990macarthur} and evolutionary computation \citep{deb1989investigation} independently derived equivalent math to predict when coexistence would occur in their respective systems \citep{dolson2018ecologicalpeerj}.
 Both found two ecotypes stably coexist when $\rho < k_1 / k_2 < 1/\rho$, where $k_1$ and $k_2$ are respective baseline fitness values and $\rho$ denotes niche overlap \citep{dolson2018ecologicalpeerj}.
 
 Similar mathematical equivalencies are available, for instance, in the case of EcoEA \citep{goings2009ecological,goings2012ecologybased}; here, stable coexistence can be predicted via zero net growth isocline (ZNGI) analysis of ecotype tolerances for resource depletion (viz., multi-objective crowding) \citep{tilman1980resources}.
@@ -65,7 +65,7 @@ Finally, in another vein entirely, results from spatial ecology and island bioge
 
 Stepping back, it is also important to note the utility of harnessing ecological framings for EC beyond simply unlocking a useful repertoire of established results.
 Ecological scaffolding provides a common vocabulary and empirical analysis techniques that can clarify how EC methods resemble and differ from one another.
-Interaction networks and phylogenetic diversity metrics reveal, for instance, that a selection scheme can shape phylogenetic diversity quite differently from phenotypic diversity \citep{dolson2018ecological}.
+Interaction networks and phylogenetic diversity metrics reveal, for instance, that a selection scheme can shape phylogenetic diversity quite differently from phenotypic diversity \citep{dolson2018ecologicalpeerj}.
 In addition to borrowing from ecological theory, evolutionary computation has also contributed meaningfully as a tractable study system that is controlled and fully observable, yet also nontrivial \citep{dolson2021digital,boone2017evolutionary}.
 More broadly, unconventional machine learning perspectives hold promise in helping to explain some of the ways ecosystems change and adapt \citep{power2015what}.
 On an applied front, in directed and experimental evolution of biological organisms, EC selection schemes provide promising means to favorably structure artificial ecologies \citep{lalejini2022artificial}.
@@ -88,7 +88,7 @@ On an applied front, in directed and experimental evolution of biological organi
 % \item \citet{mouret2015illuminating} map-elites
 % \item \citet{friedrich2009analysis}
 % \item \citet{dolson2018applying}
-% \item \citet{dolson2018ecological}
+% \item \citet{dolson2018ecologicalpeerj}
 % \item \citet{deb1989investigation}
 % \item \citet{dolson2024reachability}
 % \item digital evolution for ecology review \citet{dolson2021digital}
