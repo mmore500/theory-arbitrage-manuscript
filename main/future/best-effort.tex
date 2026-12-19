@@ -1,24 +1,24 @@
 \subsection{Best-effort Observation}
 \label{sec:best-effort}
 
-Though ever-increasing data availability continues to profoundly accelerate modern biology \citep{strasser2012data,sulston1983embryonic,sheth2017multiplex,weeks2022deep}, fundamental limitations exist in the completeness of biological data --- particularly with respect to natural history \citep{benton2011assessing,delsuc2005phylogenomics}.
+Though ever-increasing data availability continues to profoundly accelerate modern biology \citep{strasser2012data,sulston1983embryonic,sheth2017multiplex,weeks2022deep}, profound limitations persist in its completeness --- particularly with respect to natural history \citep{benton2011assessing,delsuc2005phylogenomics}.
 
-By contrast, EC has traditionally enjoyed perfect fidelity and absolute completeness in collecting data necessary to troubleshoot, tune parameters, and develop theory \citep{hernandez2023suite,hooker1995testing,oneil2003digital,lenski2003evolutionary}.
+By contrast, EC has traditionally enjoyed perfect fidelity and completeness in collecting data necessary to troubleshoot, tune parameters, and develop theory \citep{hernandez2023suite,hooker1995testing,oneil2003digital,lenski2003evolutionary}.
 % tailored to burgeoning deep learning workloads \citep{marcus2018deep,kaplan2020scaling}
-However, powerful next-generation high-performance computing (HPC) hardware \citep{zhang2016cambricon,emani2021accelerating,jia2019dissecting,medina2020habana,lauterbach2021path,vanessendelft2025record} introduces new challenges for such a complete-observability paradigm.
-As an extreme example, the 880,000-processor Cerebras Wafer-Scale Engine (WSE) chip provisions just 48kB memory per processor and restricts data export to the chip periphery \citep{miyajima2025benchmarking,he2025wafer,vanessendelft2025system}.
-Such constraints mirror broader trends in HPC where data storage and movement are becoming more expensive relative to compute \citep{buluc2021randomized,khan2021analysis,gholami2024ai,klasky2021data}.
+However, next-generation high-performance computing (HPC) accelerator architectures \citep{zhang2016cambricon,emani2021accelerating,jia2019dissecting,medina2020habana,lauterbach2021path,vanessendelft2025record} may challenge this paradigm.
+As an extreme example, take the 880,000-processor Cerebras Wafer-Scale Engine (WSE), which provisions only 48kB memory per processor and restricts direct I/O to the chip periphery \citep{miyajima2025benchmarking,he2025wafer,vanessendelft2025system}.
+Such constraints mirror broader trends in HPC, where data storage and movement are becoming more expensive relative to compute \citep{buluc2021randomized,khan2021analysis,gholami2024ai,klasky2021data}.
 
-Digital evolution experiments harnessing the WSE have thus explored ``inferential observability'' data strategies inspired by how real-world biological experiments tolerate expensive, limited, and non-deterministic data collection \citep{moreno2024trackable,moreno2025mutator,moreno2027trust}.
-For instance, rather than exhaustively tracking parent-child relationships to record phylogenies \citep{dolson2024phylotrackpy}, \citet{moreno2022hereditary} take inspiration from bioengineered DNA barcode inserts used to identify closely related organisms \citep{masuyama2019dna,wagner2020lineage,mckenna2016wholeorganism,kebschull2018cellular,askary2024lives,sashittal2023startle,kong2020celltagging,chow2021imaging,chen2022connecting,choi2022timeresolved,kalhor2016rapidly}.
-Analogous digital barcodes can be marshalled within a budgeted capacity per genome as low as 64 bits \citep{moreno2025testing} by allowing single-bit markers to gradually overwrite each other \citep{moreno2024algorithms}.
+To overcome these challenges, digital evolution experiments harnessing the WSE have explored ``inferential observability'' strategies inspired by how real-world biological experiments tolerate expensive, limited, and non-deterministic data collection \citep{moreno2024trackable,moreno2025mutator,moreno2027trust}.
+For instance, rather than exhaustively recording ancestry \citep{dolson2024phylotrackpy}, \citet{moreno2022hereditary} look to emerging techniques for lineage tracking via DNA barcode inserts \citep{masuyama2019dna,wagner2020lineage,mckenna2016wholeorganism,kebschull2018cellular,askary2024lives,sashittal2023startle,kong2020celltagging,chow2021imaging,chen2022connecting,choi2022timeresolved,kalhor2016rapidly}.
+Analogous digital barcodes can be tucked within as few as 64 bits per genome \citep{moreno2025testing} by having single-bit markers gradually overwrite each other \citep{moreno2024algorithms}.
 % Barcode origin times can be inferred from storage position, allowing direct estimation of lineage divergence
 % Barcodes remain chronologically attributed, allowing estimation of the point in time when lineages diverged from conflicts \citep{}.
-Approximate ancestry trees can then be efficiently constructed by agglomerative trie-building over shared barcode prefixes \citep{moreno2023toward}.
-Recent work has scaled this approach to billion-tip phylogenies sampled from quadrillion-organism histories \citep{singhvi2025scalable} while tolerating data loss from real-world hardware failures \citep{moreno2027trust}.
+Approximate ancestry trees can then be efficiently constructed by analysis of shared barcode prefixes \citep{moreno2023toward}.
+Recent work has scaled this approach to billion-tip ancestry trees sampled from quadrillion-organism histories \citep{singhvi2025scalable}, tolerant to data loss from real-world hardware failures \citep{moreno2027trust}.
 
-Sophisticated screening and sampling techniques developed within bioscience \citep{amstrup2005handbook,mackenzie2017occupancy,amsterdam2004identification,glanville2009precise} can also aid more conventional EC systems.
+Even on more conventional hardware, EC work can benefit from sophisticated screening and sampling techniques developed within bioscience \citep{amstrup2005handbook,mackenzie2017occupancy,amsterdam2004identification,glanville2009precise}.
 For instance, combinatorial intractability holds back exhaustive analysis of all but the smallest genome spaces \citep{nitash2021information}.
-Thus, knockout assessments of evolved functionality have typically assessed single-site \citep{adami2006digital} or all-pairs \citep{kumawat2024evolution} assays.
-Sampling-based dosed knockouts and mark-recapture statistics, however, might complement these approaches in allowing otherwise cryptic structural properties of evolved solutions to be approximated without exhaustive work \citep{moreno2024cryptic}.
-Additionally, search algorithms used by synthetic biologists to pare down minimal viable genomes \citep{reesgarbutt2020designing} could benefit analogous analyses in digital evolution \citep{langdon2014improving,moreno2021case}.
+Thus, knockout-based assessments of evolved functionality have typically applied single-site \citep{adami2006digital} or all-pairs \citep{kumawat2024evolution} assays.
+Sampling-based dosed knockouts and mark-recapture statistics, however, might allow deeper explorations without exhaustive work \citep{moreno2024cryptic}.
+Search algorithms developed by synthetic biologists to pare down minimal viable genomes \citep{reesgarbutt2020designing} could also benefit digital evolution \citep{langdon2014improving,moreno2021case}.
