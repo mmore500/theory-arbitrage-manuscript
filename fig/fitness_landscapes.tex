@@ -1,22 +1,23 @@
 \begin{figure}
     \centering
-    \begin{minipage}[c]{0.26\linewidth}
+    \captionsetup[subfigure]{justification=centering}%
+    \begin{subfigure}[b]{0.3\linewidth}
     \centering
-    \includegraphics[width=\linewidth]{img/fitness_landscapes_genotype_space.png}
-    \subcaption{Genotype space}\label{fig:fitness_landscapes:genotype_space}
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[c]{0.4\linewidth}
+    \includegraphics[width=0.84\linewidth]{img/fitness_landscapes_genotype_space.png}
+    \caption{Genotype space}\label{fig:fitness_landscapes:genotype_space}
+    \end{subfigure}%
+    \hspace{0.02\linewidth}%
+    \begin{subfigure}[b]{0.3\linewidth}
     \centering
-    \includegraphics[width=0.8\linewidth]{img/fitness_landscapes_fitness_landscape.png}
-    \subcaption{Fitness landscape}\label{fig:fitness_landscapes:fitness_landscape}
-    \par\medskip
-    \includegraphics[width=0.8\linewidth]{img/fitness_landscapes_genotype_phenotype_map.png}
-    \subcaption{Genotype-phenotype map}\label{fig:fitness_landscapes:genotype_phenotype_map}
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[c]{0.3\linewidth}
-    \captionsetup{justification=raggedright,singlelinecheck=false}%
+    \includegraphics[width=0.84\linewidth]{img/fitness_landscapes_fitness_landscape.png}
+    \caption{Fitness landscape}\label{fig:fitness_landscapes:fitness_landscape}
+    \end{subfigure}%
+    \hspace{0.02\linewidth}%
+    \begin{subfigure}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.84\linewidth]{img/fitness_landscapes_genotype_phenotype_map.png}
+    \caption{Genotype-phenotype map}\label{fig:fitness_landscapes:genotype_phenotype_map}
+    \end{subfigure}
     \caption{%
 \textbf{Adaptive Landscapes}.
 The \textit{genotype space} (a) is a network of genotypes, with edges connecting genotypes that differ by a single mutation.
@@ -24,5 +25,4 @@ A \textit{fitness landscape} (b) is induced on this space when each genotype is 
 Alternatively, the genotypes may be assigned ``phenotypes'' that denote expressed traits, producing a \textit{genotype-phenotype map} (c).
 }
 \label{fig:fitness_landscapes}
-    \end{minipage}
 \end{figure}
