@@ -1,24 +1,18 @@
 \begin{figure}
     \centering
-    \begin{minipage}[c]{0.4\linewidth}
     \newcommand{\landscapepanel}[3]{%
-        \begin{minipage}[c]{0.34\linewidth}
+        \begin{minipage}[c]{0.3\linewidth}
         \captionsetup{justification=raggedright,singlelinecheck=false}%
         \subcaption{#2}\label{#3}
         \end{minipage}%
         \hfill
-        \begin{minipage}[c]{0.62\linewidth}
+        \begin{minipage}[c]{0.66\linewidth}
         \includegraphics[width=\linewidth]{#1}
         \end{minipage}%
     }
+    \begin{minipage}[c]{0.48\linewidth}
     \landscapepanel{img/fitness_landscapes_genotype_space.png}{Genotype space}{fig:fitness_landscapes:genotype_space}
     \par\medskip
-    \landscapepanel{img/fitness_landscapes_fitness_landscape.png}{Fitness landscape}{fig:fitness_landscapes:fitness_landscape}
-    \par\medskip
-    \landscapepanel{img/fitness_landscapes_genotype_phenotype_map.png}{Genotype-phenotype map}{fig:fitness_landscapes:genotype_phenotype_map}
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[c]{0.56\linewidth}
     \caption{%
 \textbf{Adaptive Landscapes}.
 The \textit{genotype space} (a) is a network of genotypes, with edges connecting genotypes that differ by a single mutation.
@@ -26,5 +20,11 @@ A \textit{fitness landscape} (b) is induced on this space when each genotype is 
 Alternatively, the genotypes may be assigned ``phenotypes'' that denote expressed traits, producing a \textit{genotype-phenotype map} (c).
 }
 \label{fig:fitness_landscapes}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.48\linewidth}
+    \landscapepanel{img/fitness_landscapes_fitness_landscape.png}{Fitness landscape}{fig:fitness_landscapes:fitness_landscape}
+    \par\medskip
+    \landscapepanel{img/fitness_landscapes_genotype_phenotype_map.png}{Genotype-phenotype map}{fig:fitness_landscapes:genotype_phenotype_map}
     \end{minipage}
 \end{figure}
