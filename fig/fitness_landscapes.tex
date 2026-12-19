@@ -1,28 +1,31 @@
 \begin{figure}
     \centering
-    \captionsetup[subfigure]{justification=centering}%
+    \captionsetup[sub]{justification=centering,font=footnotesize,labelfont=footnotesize,textfont=footnotesize}%
     \begin{subfigure}[b]{0.32\linewidth}
     \centering
-    \includegraphics[width=0.78\linewidth]{img/fitness_landscapes_genotype_space.png}
+    \includegraphics[width=0.66\linewidth]{img/fitness_landscapes_genotype_space.png}
     \caption{\mbox{Genotype space}}\label{fig:fitness_landscapes:genotype_space}
     \end{subfigure}%
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
     \centering
-    \includegraphics[width=0.78\linewidth]{img/fitness_landscapes_fitness_landscape.png}
+    \includegraphics[width=0.66\linewidth]{img/fitness_landscapes_fitness_landscape.png}
     \caption{\mbox{Fitness landscape}}\label{fig:fitness_landscapes:fitness_landscape}
     \end{subfigure}%
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
     \centering
-    \includegraphics[width=0.78\linewidth]{img/fitness_landscapes_genotype_phenotype_map.png}
+    \includegraphics[width=0.66\linewidth]{img/fitness_landscapes_genotype_phenotype_map.png}
     \caption{\mbox{Genotype-phenotype map}}\label{fig:fitness_landscapes:genotype_phenotype_map}
     \end{subfigure}
+    \vspace{-8pt}
     \caption{%
 \textbf{Adaptive Landscapes}.
+{\footnotesize
 The \textit{genotype space} (a) is a network of genotypes, with edges connecting genotypes that differ by a single mutation.
 A \textit{fitness landscape} (b) is induced on this space when each genotype is assigned a value denoting its reproductive success in an environment.
 Alternatively, the genotypes may be assigned ``phenotypes'' that denote expressed traits, producing a \textit{genotype-phenotype map} (c).
+}%
 }
 \label{fig:fitness_landscapes}
 \end{figure}
