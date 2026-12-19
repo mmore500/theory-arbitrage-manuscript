@@ -51,80 +51,76 @@ In this spirit, we review work across both fields to highlight opportunities ---
 
 \subsection{Evolvability: Mapping-based Perspective}
 
-In evolutionary computation, evolvability is often treated as an engineering property of representation: a good encoding should not merely preserve current performance, but should systematically bias variation toward viable and useful novelty \citep{crepinsek2013exploration,andre2001improvement,bongard2010guarding,pandey2014comparative,squillero2016divergence}.
-This framing contrasts with evolutionary biology, where evolvability is typically analyzed as an emergent property of local genotype-space structure rather than as a globally designed feature.
-In addition to numerous \textit{ad hoc} remedies \citep{ragusa2022augmenting,wang2018population,dang2016selfadaptation,fogel1994introduction,fouskakis2002stochastic,kirkpatrick1983optimization,de2015money,doerr2014impact}, dead-end outcomes can be addressed by rearranging search space.
+In evolutionary computation, evolvability is often treated as a desirable property to be engineered: a good encoding should bias variation toward viable and useful novelty to help search discover diverse high-quality solutions \citep{crepinsek2013exploration,andre2001improvement,bongard2010guarding,pandey2014comparative,squillero2016divergence}.
 
-In this vein, numerous mechanistic properties of an ``evolvable'' representation that can support such innovation have been proposed \citep{moreno2017evolvability}.
-These proposed mechanisms can be grouped into three broad functions: insulating existing function from disruption, expanding the set of viable alternatives, and biasing variation toward structured phenotypic directions.
+In this vein, numerous mechanistic properties of an ``evolvable'' representation have been proposed \citep{moreno2017evolvability}:
 \begin{itemize}
 \item \textit{modularity} and \textit{weak linkage}, mechanistic decoupling between phenotypic traits that allows them to vary independently or interact via high-level interfaces \citep{kirschner1998evolvability,downing2015intelligence,kashtan2005spontaneous,kashtan2007varying,wilder2015reconciling,owens2003quest};
 \item \textit{degeneracy}, overlapping function among structurally distinct elements which can enhance opportunity for variation \citep{whitacre2010degeneracy,wagner2003evolutionary};
 \item \textit{pleiotropy}, the capability for mutation to affect coordinated change across multiple phenotypic traits \citep{rimbault2013derived,cheney2014unshackling};
-\item \textit{exploratory growth}, developmental processes that incorporate dynamic feedback to fit structure to context \citep{kirschner1998evolvability,downing2015intelligence},
+\item \textit{exploratory growth}, developmental processes that incorporate dynamic feedback tuning structure to suit its context \citep{kirschner1998evolvability,downing2015intelligence},
 \item \textit{canalization}, compensatory buffering of phenotypic traits against environmental and genetic perturbation \citep{gibson2004uncovering,paaby2014cryptic};
 \item \textit{anisotropy}, biased over-representation of certain phenotypes in genotype space \citep{schaper2014arrival,borenstein2008end,brunusan2025minimal,rohner2025macroevolution,herreralvarez2025structure}; and
 \item \textit{symmetry}, bias specifically toward phenotypic structure exhibiting regularity and repetition \citep{coyne1987lack,clune2011performance,tonelli2013relationships,cheney2014unshackling}.
 \end{itemize}
-Viewing evolvability at the functional level, however, allows a more concise formulation.
+Abstracting away such mechanistic details of evolvability, however, allows a more concise formulation.
 \citet{tarapore2015evolvability} define evolvability as capability to innovate by producing variation that is both (1) viable and (2) novel.
 \unskip\footnote{%
 This framing is also influenced by \citet{kirschner2017plausibility}'s biological theory of facilitated variation.
 }
-Such capability can be tested using an \textit{evolvability signature} assay, which samples mutational outcomes to describe how strongly fitness constraints penalize phenotypic change.
+These properties can be tested using an \textit{evolvability signature} assay, sampling mutational walks to assess how strictly phenotypic change incurs fitness loss.
 
-While these concepts are useful in teasing apart the properties of an existing representation, they do not necessarily imply how to engineer a new one.
+Describing the evolvability of an existing representation, however, does not necessarily imply how to engineer a new one.
 This limitation has motivated a slew of recent work in EC that poses genetic representations as a manifold embedding \citep{lehman2023evolution,moreno2018learning,bentley2022evolving,gaier2020discovering,wittenberg2023denoising,bontrager2018deepmasterprints,rodrigueztorrado2020bootstrapping,volz2018evolving,rakicevic2021policy,thakkar2019autoencoder,yosinski2012visually,feng2017autoencoding,stuurman2023approach,li2024generating,song2024morphvae}  --- that is, a lower-dimensional carveout of regions within phenotype space \citep{tenenbaum2000global,roweis2000nonlinear}.
 
-Critically, the shape of such manifolds can, in principle, be learned automatically from training data using unsupervised ML techniques \citep{radford2015unsupervised,turk1991eigenface,white2016sampling,frowd2004evofit}.
-Generative Adversarial Networks (GANs), for instance, can be trained from examples to sample over a given manifold \citep{goodfellow2014generative}.
-Likewise, bottlenecked and error-correcting autoencoders can learn to distill manifold features and de-noise off-manifold deviations \citep{hinton2006reducing,vincent2008extracting}.
-These capabilities lend themselves naturally to genotype-phenotype maps.
+Critically, the shape of such manifolds can, in principle, be learned using unsupervised ML techniques \citep{radford2015unsupervised,turk1991eigenface,white2016sampling,frowd2004evofit}.
+Generative Adversarial Networks (GANs), for instance, can be trained to sample a given manifold from example points lying on it \citep{goodfellow2014generative}.
+Likewise, bottlenecked and error-correcting autoencoders can distill manifold features and de-noise off-manifold deviations \citep{hinton2006reducing,vincent2008extracting}, capabilities lending themselves naturally to genotype-phenotype maps.
 Learned mutational operators have also been proposed to similar effect \citep{lehman2023evolution,meyerson2024language}.
 
 \subsection{Evolvability: Neighborhood-based Perspective}
 
 Compared to EC, biological genotype space is staggeringly, exponentially vast \citep{stadler2007fitness,de2014empirical}.
-For instance, for even just 20-site RNA strands, upwards of $10^{18}$ shortest  mutational paths exist between any pair \citep{greenbury2022structure}.
-Despite dense mutational connectivity, the vastness of sequence space affords numerous self-contained neighborhoods \citep{wagner2017information}.
+For instance, 20-site RNA strands allow upwards of $10^{18}$ shortest mutational paths between any two genotypes \citep{greenbury2022structure}.
+Despite dense mutational connectivity, the vastness of sequence space affords numerous distinct neighborhoods \citep{wagner2017information}.
 For instance, in a 20-site strand, upwards of 2.59 million sequences exist such that all are at least 5 mutations apart; for 40, 400, and 4,000 site strands, the lower bound on sequences at least 25\% mutually distinct grows to $2.03 \times 10^{11}$, $4.64 \times 10^{97}$, and $9.60 \times 10^{956}$ \citep{gilbert1952comparison,varshamov1957estimate}.
 \unskip\footnote{%
 As comparison, $10^{88}$ photons have been estimated within the observable universe \citep{dimopoulos1978baryon}.
 }
 
-Evolution thus enjoys ample opportunity to exploit variation in local landscape structure in interesting ways \citep{kumawat2024evolution,barnett2025experimental,steinberg2016environmental,gupta2022hostparasite,ferrare2024evolution,pyo2025evolutionary}.
+Because free-living organisms generally exhibit genomes exceeding one million base pairs \citep{giovannoni2005genome}, biological evolution enjoys ample opportunity to exploit variation in local landscape structure \citep{kumawat2024evolution,barnett2025experimental,steinberg2016environmental,gupta2022hostparasite,ferrare2024evolution,pyo2025evolutionary}.
 Under a neighborhood-based framing, mutations can be considered ``evolvability enhancing'' if they provide access to later high fitness mutations.
 Such mutations can be surprisingly abundant \citep{wagner2023evolvability}, although generality across biological fitness landscapes remains unexplored \citep{ogbunugafor2023mutations}.
-Neighborhood-based evolvability arises also in EC \citep{mengistu2016evolvability,doncieux2020novelty,katona2021quality,lehman2016critical,lehman2013evolvability,reisinger2007acquiring,reisinger2006selecting}, described as \textit{acquired evolvability} \citep{reisinger2005towards}.
 
-Although it is possible to select directly for acquired evolvability in EC \citep{mengistu2016evolvability}, the plausibility of natural evolution favoring genetic neighborhoods with evolvable characteristics hinges on the extent to which --- in addition to instantaneous fitness \citep{watson2016how} --- biases in mutational composition can steer evolution.
+Neighborhood-based evolvability arises also in EC \citep{mengistu2016evolvability,doncieux2020novelty,katona2021quality,lehman2016critical,lehman2013evolvability,reisinger2007acquiring,reisinger2006selecting}, described as \textit{acquired evolvability} \citep{reisinger2005towards}.
+Although it is possible to select directly for acquired evolvability in EC \citep{mengistu2016evolvability}, the plausibility of natural evolution favoring genetic neighborhoods with evolvable characteristics hinges on the extent to which --- in addition to instantaneous fitness \citep{watson2016how} --- diffuse biases in mutational landscape can steer evolution.
 While such second-order effects are heavily debated \citep{wagner2021adaptive,akay2016there,keller1999levels,altenberg1995genome,yoshimura1996evolution,yoshimura1991individual,pigliucci2008evolvability}, they have been conclusively demonstrated in specific instances within both biological and computational models \citep{sung2012driftbarrier,wilke2001evolution,pyo2025evolutionary,wagner2021adaptive,akay2016there,keller1999levels,wagner2017information,kumawat2024evolution,barnett2025experimental,steinberg2016environmental,hayden2011cryptic,gupta2022hostparasite,zaman2014coevolution,richter2009detecting,grefenstette1999evolvability}.
 
-While some second-order effects are studied at macroevolutionary timescales (e.g., species selection) \citep{jablonski2008species,stanley1975theory,reznick2009darwin}, particular interest has arisen around the idea that environmental fluctuations acting at shorter, generational timescales \citep{bell2017evolutionary,bell2010fluctuating} can exert lineage selection for evolvability.
-Under such conditions, mutations may benefit a lineage directly, or with respect to an environment that is likely to appear in the future \citep{parter2008facilitated}.
-For instance, in a changing environment, a high-fitness genotype may be out-competed by genotypes that are lower in fitness, but belong to a lineage that switches quickly between phenotypes adapted to alternate environments \citep{woods2011secondorder}.
-Recent work has shown that environmental change pushes populations to these boundaries in genotype space where they can more freely mutate between alternate phenotypes \citep{kumawat2024evolution,barnett2025experimental,kussell2006polymerpopulation,ancel2005evolution}.
+While some such second-order effects are studied at macroevolutionary timescales (e.g., species selection) \citep{jablonski2008species,stanley1975theory,reznick2009darwin}, particular interest has arisen around the idea that environmental fluctuations acting at shorter, generational timescales \citep{bell2017evolutionary,bell2010fluctuating} can exert lineage selection for evolvability.
+Under such conditions, mutations may either benefit a lineage directly or instead with respect to an environment that is likely to appear in the future \citep{parter2008facilitated}.
+For instance, in a changing environment, a high-fitness genotype may ultimately be out-competed by genotypes that are lower in fitness, but switch quickly between phenotypes adapted to alternate environments \citep{woods2011secondorder}.
+Recent work has shown that environmental change can indeed push populations to boundaries in genotype space that more freely mutate between alternate phenotypes \citep{kumawat2024evolution,barnett2025experimental,kussell2006polymerpopulation,ancel2005evolution}.
 
-Under environmental fluctuations, effective second-order selection requires few local optima remaining stable between conditions --- in other words, the difficulty of co-optimizing alternate fitness landscapes.
+Under environmental fluctuations, effective second-order selection requires few stable local optima --- in other words, co-optimizing alternate fitness landscapes must be difficult.
 To predict adaptive outcomes under shifting conditions, several useful landscape metrics have been recently proposed.
 For example, numerous edge-flips in a fitness landscape --- i.e., mutational edges that invert between adaptive and deleterious --- can predict the efficacy of intermittent antimicrobial therapy \citep{chen2024inverted}.
-Other work has developed the mutation effect reaction norm (Mu-RN) measure of change in mutational effects and interactions, which can predict when fluctuating selection will favor evolutionary flexibility over immediate fitness \citep{ogbunugafor2022mutation}.
+Other work has developed the mutation effect reaction norm (Mu-RN) measure, which can predict when fluctuating selection will favor evolutionary flexibility over immediate fitness \citep{ogbunugafor2022mutation}.
 
-In addition to environmental shifts \citep{king2025fitness,gatenby2020integrating,acar2020exploiting,goulart2013designing}, much other work on adaptive landscapes stems from challenges in evolutionary medicine managing microbial or tumor cell populations during treatment.
-For instance, drug resistance mutations have motivated metrics to quantify fitness landscape \textit{deception} acting on a population, according to the fraction of members possessing misleading mutation combinations that provide higher-than-average fitness despite leading away from the global optimum \citep{eppstein2016quantifying}.
-Related work has explored how clonal interference effects driven by the distribution of fitness effect sizes along adaptive trajectories shape evolutionary outcomes \citep{ogbunugafor2016competition}.
+In biology, much other work on adaptive landscapes stems from efforts in evolutionary medicine to steer microbial or tumor cell populations during treatment \citep{king2025fitness,gatenby2020integrating,acar2020exploiting,goulart2013designing}.
+For instance, drug resistance mutations have motivated work to quantify fitness landscape \textit{deception}, according to the fraction of population members possessing misleading mutation combinations that provide higher-than-average fitness despite leading away from the global optimum \citep{eppstein2016quantifying}.
+Related work has explored how clonal interference along alternate adaptive trajectories shapes evolutionary outcomes \citep{ogbunugafor2016competition}.
 
 \subsection{Evolvability: Open Questions}
 
-Taken together, evolutionary computation and evolutionary biology paint a more complete picture of evolvability than either can alone.
+Together, evolutionary computation and evolutionary biology paint a more complete picture of evolvability than either can alone.
 Natural history proves sophisticated evolvability can emerge with no explicit design, while the extensive challenges encountered by artificial models make clear such evolvability is by no means for granted.
 
 While unsupervised learning theory offers a tantalizingly concise and general perspective on evolvability, it is also --- at face value --- highly artificial.
-However, promising recent work has taken key steps in identifying biologically plausible mechanisms that may indeed allow evolution to ``learn'' from past environments \citep{kouvaris2017evolution,watson2016how,watson2014evolution}.
-Much biological detail remains to be incorporated, however, as do notable contemporary developments in machine learning theory --- such as double descent, a surprising phenomenon where model expansion beyond the interpolation threshold can reduce overfitting, rather than worsening it \citep{belkin2019reconciling,rocks2022memorizing,nakkiran2021deep,frank2026generalization}.
-Given extensive existing contributions \citep{kouvaris2017evolution,szilagyi2020phenotypes,mitchell2025genomic,watson2016how,watson2014evolution}, opportunity is ripe for continued collaboration and leadership by EC practitioners on this front.
+However, promising recent work has explored biologically plausible mechanisms that may indeed allow evolution to ``learn'' from past environments \citep{kouvaris2017evolution,watson2016how,watson2014evolution}.
+Much biological detail remains to be incorporated, however, as do notable contemporary developments in machine learning theory --- such as double descent \citep{frank2026generalization}, a surprising phenomenon where model expansion beyond the interpolation threshold can reduce overfitting, rather than worsening it \citep{belkin2019reconciling,rocks2022memorizing,nakkiran2021deep}.
+Given that extensive contributions to the discussion of biological evolvability have already stemmed from the EC community \citep{kouvaris2017evolution,szilagyi2020phenotypes,mitchell2025genomic,watson2016how,watson2014evolution}, opportunity is ripe for continued collaboration and leadership on this front.
 
 More generally, progress is needed towards a systematic taxonomy of second-order selection effects \citep{gajewski2019evolvability,mengistu2016evolvability,hu2010evolvability}.
 Ideally, from a biological perspective, such theory would predict under what conditions a population would localize to different boundary genotypes \citep{kussell2006polymerpopulation}.
-It is plausible that existing EC selection schemes can already exhibit strong second-order selection for evolvability \citep{hu2010evolvability,doncieux2020novelty,lehman2015enhancing}, which --- along with EC's unique experimental tractability --- makes them ideal candidates for such work.
-Such collaborations may ultimately help guide effective use of large search spaces with representation optimizing algorithms in EC, to provide better overall results than directly trying to find a good representation \citep{hewlett2008optimization,gajewski2019evolvability,mengistu2016evolvability}.
+It is plausible that existing EC selection schemes can already exhibit strong second-order selection for evolvability \citep{hu2010evolvability,doncieux2020novelty,lehman2015enhancing}, which --- along with EC's unique experimental tractability --- makes them ideal tools for such work.
+Such collaborations may ultimately help improve methods that pair large search spaces with representation optimizing algorithms in EC to outperform direct representation engineering \citep{hewlett2008optimization,gajewski2019evolvability,mengistu2016evolvability}.
