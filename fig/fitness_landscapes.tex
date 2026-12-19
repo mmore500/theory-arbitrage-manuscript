@@ -1,11 +1,45 @@
 \begin{figure}
     \centering
-    \includegraphics[width=1.0\linewidth]{img/fitness_landscapes.png}
+    \captionsetup[sub]{justification=raggedright,singlelinecheck=false,font={footnotesize,stretch=0.85},labelfont=footnotesize,textfont=footnotesize}%
+    \begin{subfigure}[c]{0.31\linewidth}
+    \begin{minipage}[c]{0.6\linewidth}
+    \includegraphics[width=\linewidth,trim=3.24bp 13.68bp 379.44bp 24.12bp,clip]{img/fitness_landscapes.png}
+    \end{minipage}%
+    \hspace{0.03\linewidth}%
+    \begin{minipage}[c]{0.37\linewidth}
+    \footnotesize
+    \caption{Genotype space}\label{fig:fitness_landscapes:genotype_space}
+    \end{minipage}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}[c]{0.31\linewidth}
+    \begin{minipage}[c]{0.6\linewidth}
+    \includegraphics[width=\linewidth,trim=184.32bp 7.92bp 185.40bp 27.36bp,clip]{img/fitness_landscapes.png}
+    \end{minipage}%
+    \hspace{0.03\linewidth}%
+    \begin{minipage}[c]{0.37\linewidth}
+    \footnotesize
+    \caption{Fitness landscape}\label{fig:fitness_landscapes:fitness_landscape}
+    \end{minipage}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}[c]{0.31\linewidth}
+    \begin{minipage}[c]{0.6\linewidth}
+    \includegraphics[width=\linewidth,trim=380.52bp 8.64bp 0.00bp 28.08bp,clip]{img/fitness_landscapes.png}
+    \end{minipage}%
+    \hspace{0.03\linewidth}%
+    \begin{minipage}[c]{0.37\linewidth}
+    \footnotesize
+    \caption{Genotype-phenotype map}\label{fig:fitness_landscapes:genotype_phenotype_map}
+    \end{minipage}
+    \end{subfigure}
+    \vspace{-8pt}
+    \captionsetup{font=footnotesize,labelfont={sf,small},textfont={sf,footnotesize}}%
     \caption{%
-\textbf{Adaptive Landscapes}.
-The \textit{genotype space} (left) is a network of genotypes, with edges connecting genotypes that differ by a single mutation.
-A \textit{fitness landscape} (middle) is induced on this space when each genotype is assigned a value denoting its reproductive success in an environment.
-Alternatively, the genotypes may be assigned ``phenotypes'' that denote expressed traits, producing a \textit{genotype-phenotype map} (right).
+{\small\textbf{Adaptive Landscapes}.}
+The \textit{genotype space} (panel \ref{fig:fitness_landscapes:genotype_space}) is a network of genotypes, with edges connecting genotypes that differ by a single mutation.
+A \textit{fitness landscape} (panel \ref{fig:fitness_landscapes:fitness_landscape}) is induced on this space when each genotype is assigned a value denoting its reproductive success in an environment.
+Alternatively, the genotypes may be assigned ``phenotypes'' that denote expressed traits, producing a \textit{genotype-phenotype map} (panel \ref{fig:fitness_landscapes:genotype_phenotype_map}).
 }
 \label{fig:fitness_landscapes}
 \end{figure}
