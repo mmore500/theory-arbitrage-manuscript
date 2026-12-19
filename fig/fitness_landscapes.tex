@@ -1,15 +1,5 @@
 \begin{figure}
     \centering
-    \newcommand{\landscapepanel}[3]{%
-        \begin{minipage}[c]{0.3\linewidth}
-        \captionsetup{justification=raggedright,singlelinecheck=false}%
-        \subcaption{#2}\label{#3}
-        \end{minipage}%
-        \hfill
-        \begin{minipage}[c]{0.66\linewidth}
-        \includegraphics[width=\linewidth]{#1}
-        \end{minipage}%
-    }
     \begin{minipage}[c]{0.26\linewidth}
     \centering
     \includegraphics[width=\linewidth]{img/fitness_landscapes_genotype_space.png}
@@ -17,9 +7,12 @@
     \end{minipage}%
     \hfill
     \begin{minipage}[c]{0.4\linewidth}
-    \landscapepanel{img/fitness_landscapes_fitness_landscape.png}{Fitness landscape}{fig:fitness_landscapes:fitness_landscape}
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/fitness_landscapes_fitness_landscape.png}
+    \subcaption{Fitness landscape}\label{fig:fitness_landscapes:fitness_landscape}
     \par\medskip
-    \landscapepanel{img/fitness_landscapes_genotype_phenotype_map.png}{Genotype-phenotype map}{fig:fitness_landscapes:genotype_phenotype_map}
+    \includegraphics[width=0.8\linewidth]{img/fitness_landscapes_genotype_phenotype_map.png}
+    \subcaption{Genotype-phenotype map}\label{fig:fitness_landscapes:genotype_phenotype_map}
     \end{minipage}%
     \hfill
     \begin{minipage}[c]{0.3\linewidth}
