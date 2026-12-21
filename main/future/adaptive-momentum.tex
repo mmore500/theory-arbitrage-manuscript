@@ -9,29 +9,29 @@ In 1972, Eldredge and Gould developed the theory of punctuated equilibrium as an
 rather than steady change over time, this model proposes change to unfold in rapid, dense episodes of speciation \citep{eldredge1972punctuated}.
 % \citet{eldredge1972punctuated} argue that ``the history of life is more adequately represented by a picture of punctuated equilibria,''
 % This model
-Examples of both modes of evolution have been documented in natural and laboratory systems \citep{sheldon1987parallel,erwin1987comparative,lenski1994dynamics}.
+Both modes of evolution have been documented in natural and laboratory systems \citep{sheldon1987parallel,erwin1987comparative,lenski1994dynamics};
 % Indeed, in any given year of the Genetic and Evolutionary Computation Conference, we can likely find examples of both modes of evolution in the many published fitness over time plots [e.g., citations].
 % @aml: could say something about premature convergence and how it fits into punctuated equilibrium. as written, feels a little roughed in.
 % In EC, we often view populations that experience long periods of unchanged fitness (lower than what would be considered satisfactory) as having prematurely converged to a suboptimal solution.
 % However, under the lens of punctuated equilibrium, this outcome may instead be considered intrinsic to adaptive evolution.
-Corresponding work in EC has shown even simple genetic algorithms to demonstrate periods of both punctuated equilibrium and gradualism \citep{croitoru2022punctuated}, suggesting periods of static fitness may not always reflect premature convergence.
+corresponding work in EC has shown even simple genetic algorithms to demonstrate periods of both punctuated equilibrium and gradualism \citep{croitoru2022punctuated}, suggesting periods of static fitness may not always reflect premature convergence.
 % EC practitioners would likely prefer that their systems exhibit gradualism (i.e., visible search progress) or punctuated equilibrium with sufficiently frequent episodes of rapid evolutionary adaptation.
 
 % -- Thinking about what mechanisms control the tempo of evolution --
-A particularly key goal for EC is understanding what drives the tempo of evolutionary adaptation.
+% A particularly key goal for EC is understanding what drives the tempo of evolutionary adaptation.
 % EC practitioners would likely prefer that their systems exhibit gradualism (i.e., visible search progress) or punctuated equilibrium with sufficiently frequent episodes of rapid evolutionary adaptation.
 Classical explanations for punctuated equilibrium include environmental change and complex interactions between mutations \citep{carroll2007evolution,phillips2008epistasis}. % that is likely to further inform our understanding of evolutionary search dynamics in EC.
 % without needing to invoke environmental change or complex interactions between mutations.
-
+%
 % -- Adaptive momentum --
 However, more recent work has proposed that transitional periods of fitness disequilibrium may beget rapid innovation --- a hypothesis termed adaptive momentum.
-The core idea is that high-fitness lineages sweeping a population may temporarily enjoy sufficient advantage to tolerate otherwise strongly disfavored deleterious mutations.
-By broadening genetic exploration and helping lineages cross fitness valleys \citep{covert2013experiments,oliveto2017how}, further adaptive innovations may be discovered that perpetuate fitness disequilibrium before eventual stabilization \citep{bohm2024reduced}.
+The core idea is that expanding lineages may temporarily enjoy sufficient advantage to tolerate otherwise strongly disfavored deleterious mutations.
+By broadening genetic exploration and helping lineages cross fitness valleys \citep{covert2013experiments,oliveto2017how}, further adaptive innovations may then be discovered that perpetuate a fitness disequilibrium cycle \citep{bohm2024reduced}.
 In addition to beneficial mutations, fitness disequilibrium may also be triggered by environmental change or an increase in carrying capacity.
 
-In the context of EC, fitness disequilibrium can help escape local optima, particularly in high-dimensional search spaces where adaptations in one trait can promote discoveries in others.
+In the context of EC, fitness disequilibrium may thus help escape local optima, particularly in high-dimensional search spaces where adaptations in one trait can promote discoveries in others.
 % Furthermore, since the selective sweep of a beneficial mutation is one of these transitions, a cascade of local optima escapes is possible, leading to the appearance of adaptive momentum.
-More clearly exploring the effects of disequilibrium in EC may help improve our understanding of existing EC techniques and motivate new techniques that intentionally induce disequilibrium \citep{ragusa2022augmenting}.
+More clearly understanding such effects may help explain existing EC techniques and motivate new techniques that intentionally induce disequilibrium \citep{ragusa2022augmenting}.
 
 % One surprising feature of adaptive momentum is that in multidimensional landscapes, adaptation along one axis can promote discoveries along others.
 % This last property of adaptive momentum makes it extremely potent in high-dimensional fitness landscapes.
