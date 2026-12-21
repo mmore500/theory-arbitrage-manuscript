@@ -21,9 +21,9 @@ Under a classic coevolutionary algorithm framing \citep{potter2000cooperative}, 
 %Parasite populations suppress fitness for genotypes in large sections of the fitness landscape, making the host populations adapt towards new alternate genotypes \citep{gupta2022hostparasite,zaman2014coevolution,kussell2006polymerpopulation,kumawat2021architecture}.
 %This host-parasite feedback has also been shown to aid evolvability in some cases, leading to the emergence of hosts with a genotype that changes phenotype with a single point mutation, and has a larger number of such point mutations that do change phenotype \citep{zaman2014coevolution}.
 % Kai "putting cophylo text in" zone:
-However, biological coevolution often involves coupled lineages due to shared local habitat or endosymbiosis (one organism living inside another), where alternate partner lineages may be incompatible or simply unavailable \citep{reed1997host}.
+However, biological coevolution often involves partner lineages coupled due to shared local habitat or endosymbiosis (one organism living inside another); alternate partner lineages may be incompatible or simply unavailable \citep{reed1997host}.
 
-Cophylogeny analysis can detect such multigeneration interactions by testing whether ancestry patterns are mirrored between interacting partners (i.e., cophylogenetic congruence).
+Cophylogeny analysis can test for such multigeneration interactions by assessing whether ancestry patterns are mirrored between interacting partners (i.e., cophylogenetic congruence).
 %
 %A commonly used definition of coevolution requires populations to evolve traits in response to each other (\textit{reciprocally}) and at the same time (\textit{simultaneously}) to qualify as ``coevolutionary'' (this definition is popularly attributed to \cite{janzen1980when}, but see \cite{yoder2025dont}). Coevolutionary researchers are consequently concerned with demonstrating simultaneous divergence of interacting populations. To do so, researchers can turn to cophylogenetic tools. These examine phylogenetic trees of each interacting population and the set of interacting tips, and generally return either a measure of cophylogenetic congruence (the trees are similar and interactions are between tips at equivalent positions) or rate of cospeciation.
 %
@@ -31,17 +31,16 @@ Cophylogeny analysis can detect such multigeneration interactions by testing whe
 % @KMJ: trying to get a slightly smoother flow about why we're talking about symbiotic cophylogenies  (reframe from "it's useful in symbiosis research" -> "the fact that it's useful in symbiosis research is an example of it being useful in general")
 %In studies of symbiotic coevolution, cophylogenetic analyses let us investigate the extent to which partners affect each other's evolutionary history.
 % In studies of symbiotic coevolution, cophylogenetic congruence can indicate barriers to symbiont movement between hosts, either through lack of opportunity or incompatibility with distantly related hosts \citep{reed1997host}.
-Cophylogenetic analysis may use either global-fit methods or event-based reconstruction methods \citep{charleston2014eventbased,blascocosta2021nextgen}.
-The former test for overall cophylogenetic congruence, often motivated by a belief that similar partner trees evidence cospeciation \citep{hafner1988phylogenetic}.
-Methods include the $I_\mathrm{cong}$ index \citep{devienne2007congruence}, ParaFit \citep{legendre2002statistical}, and PACo \citep{balbuena2013paco}.
-Besides cospeciation, however, other confounding processes may also produce congruence \citep{devienne2007when}.
-This fact motivates event-based reconstruction methods, which directly infer the sequence of cophylogenetic events most likely to have produced a given tree pair, considering:
-\begin{enumerate}
-    \item \textit{cospeciation/codivergence}, interacting partner lineages diverge together;
-    \item \textit{host switch}, a symbiont lineage jumps to a new, distantly related host lineage;
-    \item \textit{sorting/extinction}, a host lineage loses or fails to bring along its symbiont lineage; and
-    \item \textit{duplication}, a symbiont lineage diverges but its host lineage does not.
-\end{enumerate}
+This analysis may use either global-fit methods or event-based reconstruction methods \citep{charleston2014eventbased,blascocosta2021nextgen}.
+The former directly measure phylogeny similarity, under the assumption that similar partner trees evidence cospeciation \citep{hafner1988phylogenetic}; methods include $I_\mathrm{cong}$ \citep{devienne2007congruence}, ParaFit \citep{legendre2002statistical}, and PACo \citep{balbuena2013paco}.
+Because alternate confounding processes can also introduce congruence \citep{devienne2007when}, certain circumstances require event-based reconstruction methods, which directly infer the sequence of cophylogenetic events most likely to explain a given tree pair (e.g., cospeciation, partner switch, partner loss, etc.).
+% @MAM couldn't figure out how to parse w/o host/hosted terminology.
+% \begin{enumerate}
+%     \item \textit{cospeciation/codivergence}, interacting partner lineages diverge together;
+%     \item \textit{host switch}, a symbiont lineage jumps to a new, distantly related host lineage;
+%     \item \textit{sorting/extinction}, a host lineage loses or fails to bring along its symbiont lineage; and
+%     \item \textit{duplication}, a symbiont lineage diverges but its host lineage does not.
+% \end{enumerate}
 Methods include Jane \citep{conow2010jane}, Tarzan \citep{merkle2005reconstruction}, and TreeFitter \citep{ronquist1995reconstructing}.
 One important limitation is that these methods generally require cospeciation to be the strictly most likely event \citep{charleston2014eventbased}, which may be less common than previously assumed \citep{devienne2013cospeciation}.
 
